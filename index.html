@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Animaux de Paris - Animalerie & Toilettage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;500&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-pale: #f8e1e6;
+            --rose-medium: #f5d0d9;
+            --rose-fonce: #e8b4c0;
+            --rose-text: #c27a8a;
+            --blanc: #ffffff;
+            --gris-text: #5a4a4e;
+            --gris-clair: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gris-text);
+            background-color: var(--blanc);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400;
+        }
+
+        .script-font {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* Header Banner */
+        .header-banner {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(to bottom, rgba(248, 225, 230, 0.3), rgba(255, 255, 255, 0.9)),
+                        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .header-content {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .header-title {
+            font-size: 4rem;
+            color: #8b6b73;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            color: #9a7b83;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .paris-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920') center bottom/contain no-repeat;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--blanc);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(232, 180, 192, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--rose-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #999;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rose-fonce);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--blanc);
+            min-width: 220px;
+            box-shadow: 0 8px 25px rgba(232, 180, 192, 0.3);
+            border-radius: 8px;
+            top: 100%;
+            margin-top: 10px;
+            padding: 10px 0;
+            border: 1px solid var(--rose-pale);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            color: #777;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--rose-pale);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--rose-pale);
+            color: var(--rose-text);
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: var(--rose-pale);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5rem;
+            color: #5a4a4e;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .welcome-section p {
+            font-size: 1.3rem;
+            color: #7a6a6e;
+        }
+
+        /* Accordion Section */
+        .info-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .accordion-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .accordion-item {
+            background: var(--blanc);
+            border: 1px solid var(--rose-pale);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #999;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: var(--rose-pale);
+            color: var(--rose-text);
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 20px;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 200px;
+            padding: 0 20px 20px;
+        }
+
+        /* Quick Menu Section */
+        .quick-menu {
+            background: linear-gradient(to bottom, var(--rose-pale), var(--blanc));
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920') center/cover;
+            opacity: 0.05;
+        }
+
+        .quick-menu h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #5a4a4e;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .animals-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .animal-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--blanc);
+            box-shadow: 0 5px 20px rgba(232, 180, 192, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .animal-circle:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(232, 180, 192, 0.6);
+        }
+
+        .animal-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .animal-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--rose-fonce);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .animal-circle:hover .animal-label {
+            opacity: 1;
+            bottom: 10px;
+        }
+
+        /* Available Animals Section */
+        .available-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: #5a4a4e;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: #7a6a6e;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--rose-fonce);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Animal Cards */
+        .animals-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .animal-card {
+            background: var(--blanc);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(232, 180, 192, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid var(--rose-pale);
+        }
+
+        .animal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(232, 180, 192, 0.4);
+        }
+
+        .card-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .animal-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--rose-fonce);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            color: #5a4a4e;
+            margin-bottom: 5px;
+        }
+
+        .card-content .breed {
+            color: var(--rose-text);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+        }
+
+        .read-more:hover {
+            background: var(--rose-pale);
+            color: var(--rose-text);
+            border-color: var(--rose-fonce);
+        }
+
+        /* Services Section (Toilettage) */
+        .services-section {
+            background: var(--rose-pale);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--blanc);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(232, 180, 192, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--rose-fonce);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--rose-pale);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--rose-text);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--rose-fonce);
+            color: white;
+            transform: rotate(360deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #5a4a4e;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #7a6a6e;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            font-size: 1.8rem;
+            color: var(--rose-text);
+            font-weight: 600;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: var(--blanc);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--rose-pale);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(232, 180, 192, 0.3);
+        }
+
+        .product-image {
+            height: 200px;
+            background: var(--gris-clair);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h4 {
+            color: #5a4a4e;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .product-info .price {
+            color: var(--rose-text);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: var(--rose-pale);
+            border: none;
+            border-radius: 25px;
+            color: var(--rose-text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-to-cart:hover {
+            background: var(--rose-fonce);
+            color: white;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: linear-gradient(to bottom, var(--blanc), var(--rose-pale));
+            padding: 80px 20px;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            text-align: center;
+            width: 200px;
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid var(--blanc);
+            box-shadow: 0 5px 20px rgba(232, 180, 192, 0.4);
+            position: relative;
+        }
+
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 3px solid var(--rose-fonce);
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .member-photo::after {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .team-member h4 {
+            color: #5a4a4e;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .team-member .role {
+            color: var(--rose-text);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #f5f5f5;
+            padding: 60px 20px 30px;
+            border-top: 3px solid var(--rose-pale);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            color: #5a4a4e;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #7a6a6e;
+            text-decoration: none;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--rose-text);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--rose-pale);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rose-text);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--rose-fonce);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .map-container {
+            height: 150px;
+            background: var(--rose-pale);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Floating Paw Animation */
+        .paw {
+            position: fixed;
+            font-size: 2rem;
+            color: var(--rose-pale);
+            opacity: 0.3;
+            pointer-events: none;
+            animation: float 10s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .accordion-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+            
+            .accordion-container,
+            .products-grid,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .animals-grid {
+                gap: 15px;
+            }
+            
+            .animal-circle {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Paws Background -->
+    <div class="paw" style="top: 10%; left: 5%; animation-delay: 0s;">🐾</div>
+    <div class="paw" style="top: 30%; right: 10%; animation-delay: 2s;">🐾</div>
+    <div class="paw" style="top: 60%; left: 8%; animation-delay: 4s;">🐾</div>
+    <div class="paw" style="bottom: 20%; right: 5%; animation-delay: 6s;">🐾</div>
+
+    <!-- Header Banner -->
+    <header class="header-banner">
+        <div class="paris-bg"></div>
+        <div class="header-content">
+            <h1 class="header-title script-font">Les Animaux de Paris</h1>
+            <p class="header-subtitle">chiots · chatons · lapins · cochons d'inde · petits rongeurs · oiseaux</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-paw"></i>
+                <span class="script-font">LAP</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li class="dropdown">
+                    <a href="#animaux">Animaux disponibles <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#chiots"><i class="fas fa-dog"></i> Chiots disponibles</a>
+                        <a href="#chatons"><i class="fas fa-cat"></i> Chatons disponibles</a>
+                        <a href="#lapins"><i class="fas fa-carrot"></i> Lapins nains disponibles</a>
+                        <a href="#cochons"><i class="fas fa-otter"></i> Cochons d'inde disponibles</a>
+                        <a href="#hamsters"><i class="fas fa-mouse"></i> Hamsters disponibles</a>
+                        <a href="#oiseaux"><i class="fas fa-dove"></i> Oiseaux disponibles</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#races">Nos races <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Nos races de chiens</a>
+                        <a href="#">Nos races de chats</a>
+                        <a href="#">Nos races de lapins</a>
+                        <a href="#">Nos races de cochons d'inde</a>
+                    </div>
+                </li>
+                <li><a href="#alimentation">Alimentation</a></li>
+                <li><a href="#accessoires">Accessoires</a></li>
+                <li><a href="#toilettage">Toilettage</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <h2>Bienvenue dans votre animalerie en plein cœur de Paris</h2>
+        <p>Animaux issus d'élevages 100% français</p>
+    </section>
+
+    <!-- Accordion Info Section -->
+    <section class="info-section">
+        <div class="accordion-container">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <i class="fas fa-plus"></i>
+                    <span>Qui sommes nous?</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Une animalerie familiale passionnée par le bien-être animal depuis 2010. Nous sélectionnons avec soin chaque compagnon.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <i class="fas fa-plus"></i>
+                    <span>Notre but</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Vous accompagner dans l'adoption responsable et vous conseiller pour le bien-être de votre nouvel ami.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <i class="fas fa-plus"></i>
+                    <span>Nous proposons</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Des animaux sains, vaccinés et identifiés, ainsi que des produits premium et un service de toilettage professionnel.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <i class="fas fa-plus"></i>
+                    <span>Le saviez vous?</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Nous travaillons exclusivement avec des éleveurs français certifiés et respectueux des normes de bien-être animal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Menu -->
+    <section class="quick-menu">
+        <h3>Menu d'accès rapide. Cliquez sur les images pour voir nos races et nos animaux disponibles.</h3>
+        <div class="animals-grid">
+            <div class="animal-circle">
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=300" alt="Chien">
+                <span class="animal-label">Chiens</span>
+            </div>
+            <div class="animal-circle">
+                <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=300" alt="Chat">
+                <span class="animal-label">Chats</span>
+            </div>
+            <div class="animal-circle">
+                <img src="https://images.unsplash.com/photo-1585110396000-c9285745b25c?w=300" alt="Lapin">
+                <span class="animal-label">Lapins</span>
+            </div>
+            <div class="animal-circle">
+                <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=300" alt="Cochon d'inde">
+                <span class="animal-label">Cochons d'inde</span>
+            </div>
+            <div class="animal-circle">
+                <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=300" alt="Hamster">
+                <span class="animal-label">Hamsters</span>
+            </div>
+            <div class="animal-circle">
+                <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb8?w=300" alt="Oiseau">
+                <span class="animal-label">Oiseaux</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Animals -->
+    <section class="available-section" id="animaux">
+        <div class="section-header fade-in">
+            <h2>Animaux disponibles dans notre magasin - Actualités</h2>
+            <div class="divider"></div>
+            <p>Le site est mis à jour régulièrement en fonction des arrivages et des ventes. Cependant afin de vous assurer que les animaux en lignes soient toujours disponibles, il est préférable de nous téléphoner avant de passer à la boutique.</p>
+        </div>
+
+        <h3 style="text-align: center; margin: 40px 0 30px; color: #5a4a4e; font-size: 1.5rem;">🐕 Chiots disponibles</h3>
+        <div class="animals-showcase">
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <span class="card-badge">28 janvier 2026</span>
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400" alt="Spitz mini">
+                </div>
+                <div class="card-content">
+                    <h3>Alicio</h3>
+                    <span class="breed">Spitz mini</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <span class="card-badge">28 janvier 2026</span>
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400" alt="Spitz mini">
+                </div>
+                <div class="card-content">
+                    <h3>Aztèque</h3>
+                    <span class="breed">Spitz mini</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <span class="card-badge">27 janvier 2026</span>
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400" alt="Shih-Tzu">
+                </div>
+                <div class="card-content">
+                    <h3>Alphy</h3>
+                    <span class="breed">Shih-Tzu</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <span class="card-badge">27 janvier 2026</span>
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400" alt="Shih-Tzu">
+                </div>
+                <div class="card-content">
+                    <h3>Alouette</h3>
+                    <span class="breed">Shih-Tzu</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin: 40px 0 30px; color: #5a4a4e; font-size: 1.5rem;">🐱 Chatons disponibles</h3>
+        <div class="animals-showcase">
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400" alt="Ragdoll">
+                </div>
+                <div class="card-content">
+                    <h3>Luna</h3>
+                    <span class="breed">Ragdoll</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=400" alt="British Shorthair">
+                </div>
+                <div class="card-content">
+                    <h3>Milo</h3>
+                    <span class="breed">British Shorthair</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1513245543132-31f507417b26?w=400" alt="Maine Coon">
+                </div>
+                <div class="card-content">
+                    <h3>Simba</h3>
+                    <span class="breed">Maine Coon</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+            <div class="animal-card fade-in">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400" alt="Sphynx">
+                </div>
+                <div class="card-content">
+                    <h3>Nala</h3>
+                    <span class="breed">Sphynx</span>
+                    <a href="#" class="read-more"><i class="fas fa-th-large"></i> Read more</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grooming Services Section -->
+    <section class="services-section" id="toilettage">
+        <div class="services-container">
+            <div class="section-header fade-in">
+                <h2>Notre Salon de Toilettage</h2>
+                <div class="divider"></div>
+                <p>Des professionnels passionnés pour prendre soin de votre compagnon</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Toilettage Complet</h3>
+                    <p>Bain, brushing, coupe au ciseau ou à la tondeuse selon la race, nettoyage des oreilles et des yeux.</p>
+                    <div class="price-tag">À partir de 45€</div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Spa & Détente</h3>
+                    <p>Massage relaxant, bain aromathérapie, soins des coussinets et du pelage pour un moment de pure détente.</p>
+                    <div class="price-tag">À partir de 35€</div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Styling Créatif</h3>
+                    <p>Colorations végétales, accessoires, nœuds papillon et coupes personnalisées pour un look unique.</p>
+                    <div class="price-tag">À partir de 25€</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="accessoires">
+        <div class="section-header fade-in">
+            <h2>Nos Produits Premium</h2>
+            <div class="divider"></div>
+            <p>Une sélection rigoureuse de nourriture et accessoires pour votre animal</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=300" alt="Croquettes">
+                </div>
+                <div class="product-info">
+                    <h4>Croquettes Premium Chien</h4>
+                    <div class="price">29.90€</div>
+                    <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Ajouter</button>
+                </div>
+            </div>
+            
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=300" alt="Croquettes Chat">
+                </div>
+                <div class="product-info">
+                    <h4>Croquettes Grain Free Chat</h4>
+                    <div class="price">24.90€</div>
+                    <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Ajouter</button>
+                </div>
+            </div>
+            
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=300" alt="Jouet">
+                </div>
+                <div class="product-info">
+                    <h4>Jouet Interactif</h4>
+                    <div class="price">12.90€</div>
+                    <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Ajouter</button>
+                </div>
+            </div>
+            
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=300" alt="Accessoire">
+                </div>
+                <div class="product-info">
+                    <h4>Couchage Confort Plus</h4>
+                    <div class="price">39.90€</div>
+                    <button class="add-to-cart"><i class="fas fa-shopping-cart"></i> Ajouter</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="team-container">
+            <div class="section-header fade-in">
+                <h2>Notre Équipe</h2>
+                <div class="divider"></div>
+                <p>Des passionnés à votre service</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member fade-in">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Directeur">
+                    </div>
+                    <h4>Ézechiel Soia</h4>
+                    <span class="role">Directeur général</span>
+                </div>
+                
+                <div class="team-member fade-in">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300" alt="Responsable">
+                    </div>
+                    <h4>Margot Soia</h4>
+                    <span class="role">Responsable éleveurs</span>
+                </div>
+                
+                <div class="team-member fade-in">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300" alt="Magasin">
+                    </div>
+                    <h4>Roxane Quintin</h4>
+                    <span class="role">Responsable magasin</span>
+                </div>
+                
+                <div class="team-member fade-in">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300" alt="Vendeur">
+                    </div>
+                    <h4>David Rayar</h4>
+                    <span class="role">Vendeur technique</span>
+                </div>
+                
+                <div class="team-member fade-in">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" alt="Webmaster">
+                    </div>
+                    <h4>Olena Billon</h4>
+                    <span class="role">Webmaster</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Nous sur les réseaux sociaux</h4>
+                <p>Suivez-nous pour découvrir nos nouveaux arrivants !</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-tumblr"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Horaires d'ouverture</h4>
+                <p><i class="far fa-clock"></i> Mardi au Samedi : 10h00 - 19h00</p>
+                <p><i class="far fa-clock"></i> Dimanche : 10h00 - 13h00</p>
+                <p><i class="fas fa-times-circle"></i> Lundi : Fermé</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Nous contacter</h4>
+                <p><i class="fas fa-phone"></i> 01 45 53 53 77</p>
+                <p><i class="fas fa-envelope"></i> contact@lesanimauxdeparis.fr</p>
+                <p><i class="fas fa-map-marker-alt"></i> 91 Rue de la Pompe, 75116 Paris</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Nous trouver</h4>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.337894978083!2d2.2806!3d48.8656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fdd0dd39a4d%3A0x5087f6f3741b5a0!2sRue%20de%20la%20Pompe%2C%2075116%20Paris!5e0!3m2!1sfr!2sfr!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Les Animaux de Paris. Tous droits réservés. Design avec ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion functionality
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            const allItems = document.querySelectorAll('.accordion-item');
+            
+            allItems.forEach(acc => {
+                if (acc !== item) acc.classList.remove('active');
+            });
+            
+            item.classList.toggle('active');
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Ajouté !';
+                this.style.background = '#c27a8a';
+                this.style.color = 'white';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                    this.style.color = '';
+                }, 2000);
+            });
+        });
+
+        // Parallax effect for header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.paris-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
